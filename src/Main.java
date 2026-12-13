@@ -13,6 +13,7 @@ public class Main {
         System.out.println(tree.value + " " + tree.left.value + " " + tree.right.value + " ");
 
         System.out.println(bst.countKey(70) + "\n");
+        System.out.println(bst.countKey(70) + "\n");
 
         bst.levelOrder(tree);
     }
