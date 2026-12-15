@@ -1,4 +1,5 @@
 package src;
+
 import src.tree.BST;
 import src.tree.Node;
 
@@ -8,12 +9,25 @@ public class Main {
 
         BST bst = new BST();
 
-        Node tree = bst.createNumericBST();
-        
-        System.out.println(tree.value + " " + tree.left.value + " " + tree.right.value + " ");
+        Node root = null;
 
-        System.out.println(bst.countKey(70) + "\n");
+        root = bst.insertBST(root, 50);
+        root = bst.insertBST(root, 30);
+        root = bst.insertBST(root, 70);
+        root = bst.insertBST(root, 20);
+        root = bst.insertBST(root, 40);
+        root = bst.insertBST(root, 60);
+        root = bst.insertBST(root, 80);
+        root = bst.insertBST(root, 70);
+        root = bst.insertBST(root, 70);
+        root = bst.insertBST(root, 60);
 
-        bst.levelOrder(tree);
+        System.out.println("Initial tree:");
+        bst.levelOrder(root);
+
+        System.out.println("\nCount of 70: " + bst.countKey(root, 70));
+        System.out.println("\nDeletion of 70: " + bst.deleteKey(root, 70));
+        System.out.println("\nCount of 70: " + bst.countKey(root, 70));
+        System.out.println("\nDeletion of 100: " + bst.deleteKey(root, 100));
     }
 }

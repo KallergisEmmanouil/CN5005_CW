@@ -5,44 +5,125 @@ import java.util.Queue;
 
 public class BST {
 
-    int[] values = {50, 30, 70, 20, 40, 60, 80, 50};
-    
     public Node insertBST(Node root, int value) {
+
         if (root == null) {
             return new Node(value);
         }
+
         if (value < root.value) {
             root.left = insertBST(root.left, value);
         } else if (value > root.value) {
             root.right = insertBST(root.right, value);
+        } else {
+            root.count++;
         }
         return root;
     }
 
-    public Node createNumericBST() {
-        Node root = null;
-        for (int v : values) {
-            int count = 0;
+    public int countKey(Node root, int value) {
 
-            if(count == 0) {
-                root = insertBST(root, v);
-                count++;
-            }
+        if (root == null) {
+            return 0;
         }
+
+        if (value < root.value) {
+            return countKey(root.left, value);
+        }
+        else if (value > root.value) {
+            return countKey(root.right, value);
+        }
+        else {
+            return root.count;
+        }
+    }
+
+    private Node findMin(Node root) {
+
+        while (root.left != null) {
+            root = root.left;
+        }
+
         return root;
     }
 
-    public int countKey(int value) {
+    public Node deleteNode(Node root, int value) {
 
-        int count = 0;
+        if (root == null) {
+            return null;
+        }
 
-        for(int v : values) {
+        if (value < root.value) {
+            root.left = deleteNode(root.left, value);
+        }
+        else if (value > root.value) {
+            root.right = deleteNode(root.right, value);
+        }
+        else {
 
-            if(value == v) {
-                count++;
+            // Case 1: Multiple occurrences
+            if (root.count > 1) {
+                root.count--;
+                return root;
+            }
+
+            // Case 2: No left child
+            if (root.left == null) {
+                return root.right;
+            }
+
+            // Case 3: No right child
+            if (root.right == null) {
+                return root.left;
+            }
+
+            // Case 4: Two children
+            Node successor = findMin(root.right);
+
+            // Transfer value and count
+            root.value = successor.value;
+            root.count = successor.count;
+
+            // Remove the entire successor node
+            root.right = deleteEntireNode(root.right, successor.value);
+        }
+
+        return root;
+    }
+
+    private Node deleteEntireNode(Node root, int value) {
+
+        if (root == null) {
+            return null;
+        }
+
+        if (value < root.value) {
+            root.left = deleteEntireNode(root.left, value);
+        }
+        else if (value > root.value) {
+            root.right = deleteEntireNode(root.right, value);
+        }
+        else {
+
+            if (root.left == null) {
+                return root.right;
+            }
+
+            if (root.right == null) {
+                return root.left;
             }
         }
-        return count;
+
+        return root;
+    }
+
+    public boolean deleteKey(Node root, int value) {
+        if(countKey(root, value) == 0) {
+            return false;
+        } else {
+            deleteNode(root, value);
+            return true;
+        }
     }
 
     public void levelOrder(Node root) {
@@ -57,6 +138,7 @@ public class BST {
             int levelSize = q.size();
 
             for (int i = 0; i < levelSize; i++) {
+                
                 Node current = q.poll();
                 System.out.print(current.value + " ");
 
