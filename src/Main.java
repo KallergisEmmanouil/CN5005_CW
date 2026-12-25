@@ -1,5 +1,6 @@
 package src;
 
+import src.data.CSVLoader;
 import src.tree.BST;
 import src.tree.Node;
 
@@ -22,12 +23,19 @@ public class Main {
         root = bst.insertBST(root, 70);
         root = bst.insertBST(root, 60);
 
-        System.out.println("Initial tree:");
-        bst.levelOrder(root);
+        if(root == null) {
+            System.out.println("null");
+        } else {
+            System.out.println("Initial tree:");
+            bst.levelOrder(root);
+        }
 
         System.out.println("\nCount of 70: " + bst.countKey(root, 70));
         System.out.println("\nDeletion of 70: " + bst.deleteKey(root, 70));
         System.out.println("\nCount of 70: " + bst.countKey(root, 70));
-        System.out.println("\nDeletion of 100: " + bst.deleteKey(root, 100));
+        System.out.println("\nDeletion of 100: " + bst.deleteKey(root, 100) + "\n\n");
+
+        CSVLoader csvload = new CSVLoader();
+        System.out.println(csvload.readFile());
     }
-}
+} 
