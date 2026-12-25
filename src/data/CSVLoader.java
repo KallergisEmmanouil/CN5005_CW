@@ -7,7 +7,7 @@ public class CSVLoader {
 
     public String readFile() {
 
-        String line = "";
+        String line;
         String splitBy = ",";
         StringBuilder result = new StringBuilder();
 
@@ -19,7 +19,8 @@ public class CSVLoader {
                     String[] s = line.split(splitBy);
 
                     for(String value : s) {
-                        result.append("[").append(value).append("] ");
+                        //kanei gia kathe value na einai se seira me to onoma tou
+                        result.append(String.format("%-9s", "[" + value + "]"));
                     }
                     result.append("\n");
                 }
