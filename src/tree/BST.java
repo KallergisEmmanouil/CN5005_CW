@@ -126,6 +126,27 @@ public class BST {
         }
     }
 
+    public void preOrder(Node root) {
+        if (root == null) return;
+        System.out.print("(" + root.value + ", " + root.count + ") ");
+        preOrder(root.left);
+        preOrder(root.right);
+    }
+
+    public void inOrder(Node root) {
+        if (root == null) return;
+        inOrder(root.left);
+        System.out.print("(" + root.value + ", " + root.count + ") ");
+        inOrder(root.right);
+    }
+
+    public void postOrder(Node root) {
+        if (root == null) return;
+        postOrder(root.left);
+        postOrder(root.right);
+        System.out.print("(" + root.value + ", " + root.count + ") ");
+    }
+
     public void levelOrder(Node root) {
 
         if (root == null) return;
