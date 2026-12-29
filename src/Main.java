@@ -1,6 +1,5 @@
-package src;
+ package src;
 
-import src.data.CSVLoader;
 import src.tree.BST;
 import src.tree.Node;
 
@@ -35,7 +34,6 @@ public class Main {
         System.out.println("\nCount of 70: " + bst.countKey(root, 70));
         System.out.println("\nDeletion of 100: " + bst.deleteKey(root, 100) + "\n\n");
 
-        CSVLoader csvload = new CSVLoader();
-        System.out.println(csvload.readFile());
+        System.out.println("Change 60 with 90: " + bst.changeKey(root, 299, 90));
     }
-} 
+}
