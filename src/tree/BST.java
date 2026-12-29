@@ -1,9 +1,36 @@
 package src.tree;
 
+import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.Queue;
 
+import src.data.CSVLoader;
+
 public class BST {
+
+    private Node root = null;
+
+    CSVLoader csvLoader = new CSVLoader();
+    ArrayList<ArrayList<Object>> data = csvLoader.readFile();
+
+    public Object rowAction() {
+
+        for(int i = 0; i < data.size(); i++) {
+            ArrayList<Object> row = data.get(i);
+
+            String operation = (String) row.get(0);
+            int a = (Integer) row.get(1);
+            int b = (Integer) row.get(2);
+
+            if(operation.equals("INSERT")) {
+                return insertBST(root, a);
+            } else if(operation.equals("DELETE")) {
+                return deleteNode(root, a);
+            } else {
+                return changeKey(root, a, b);
+            }
+        }
+    }
 
     public Node insertBST(Node root, int value) {
 
@@ -124,6 +151,32 @@ public class BST {
             deleteNode(root, value);
             return true;
         }
+    }
+
+    public Node changeKey(Node root, int value1, int value2) {
+        if (root == null) {
+            return null;
+        }
+
+        if (value1 < root.value) {
+            root.left = changeKey(root.left, value1, value2);
+        }
+        else if (value1 > root.value) {
+            root.right = changeKey(root.right, value1, value2);
+        } else if(value1 == root.value) {
+
+            if(value1 == value2) {
+                return root;
+            } else if(value1 != value2) {
+                deleteNode(root, value1);
+                deleteEntireNode(root, value1);
+                insertBST(root, value2);
+            }
+        } else {
+            System.out.println("Node not found");
+        }
+        
+        return root;
     }
 
     public void preOrder(Node root) {
