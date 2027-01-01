@@ -1,4 +1,4 @@
-package src.data;
+CSVLOADER package src.data;
 
 import java.io.BufferedReader;
 import java.io.FileReader;
@@ -24,10 +24,9 @@ public class CSVLoader {
                 ArrayList<Object> rows = new ArrayList<>();
 
                 rows.add(columns[0].trim());
-
-                rows.add(Integer.parseInt(columns[1].trim()));
-                rows.add(Integer.parseInt(columns[2].trim()));
-
+                
+                rows.add(columns[1].trim().isEmpty() ? 0 : Integer.parseInt(columns[1].trim()));
+                rows.add(columns[2].trim().isEmpty() ? 0 : Integer.parseInt(columns[2].trim()));
                 values.add(rows);
             }
         } catch(Exception e) {
