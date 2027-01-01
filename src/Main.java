@@ -22,18 +22,22 @@ public class Main {
         root = bst.insertBST(root, 70);
         root = bst.insertBST(root, 60);
 
+         Node root = bst.rowAction();
+
+        System.out.println("Count of 250: " + bst.countKey(root, 250));
+
         if(root == null) {
             System.out.println("null");
         } else {
             System.out.println("Initial tree:");
             bst.levelOrder(root);
-        }
 
         System.out.println("\nCount of 70: " + bst.countKey(root, 70));
         System.out.println("\nDeletion of 70: " + bst.deleteKey(root, 70));
         System.out.println("\nCount of 70: " + bst.countKey(root, 70));
         System.out.println("\nDeletion of 100: " + bst.deleteKey(root, 100) + "\n\n");
 
-        System.out.println("Change 60 with 90: " + bst.changeKey(root, 299, 90));
+        System.out.println("Change 60 with 90: " + bst.changeKey(root, 60, 90));
+
     }
 }
