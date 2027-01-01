@@ -1,4 +1,4 @@
-CSVLOADER package src.data;
+package src.data;
 
 import java.io.BufferedReader;
 import java.io.FileReader;
