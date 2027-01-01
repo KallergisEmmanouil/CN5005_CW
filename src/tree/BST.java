@@ -3,7 +3,6 @@ package src.tree;
 import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.Queue;
-
 import src.data.CSVLoader;
 
 public class BST {
@@ -13,7 +12,7 @@ public class BST {
     CSVLoader csvLoader = new CSVLoader();
     ArrayList<ArrayList<Object>> data = csvLoader.readFile();
 
-    public Object rowAction() {
+    public Node rowAction() {
 
         for(int i = 0; i < data.size(); i++) {
             ArrayList<Object> row = data.get(i);
@@ -23,25 +22,34 @@ public class BST {
             int b = (Integer) row.get(2);
 
             if(operation.equals("INSERT")) {
-                return insertBST(root, a);
+                System.out.println("Action " + (i + 1) + ": INSERT " + a);
+                root = insertKey(root, a);
             } else if(operation.equals("DELETE")) {
-                return deleteNode(root, a);
-            } else {
-                return changeKey(root, a, b);
+                System.out.println("Action " + (i + 1) + ": DELETE " + a);
+                root = deleteNode(root, a);
+            } else if(operation.equals("CHANGE")) {
+                System.out.println("Action " + (i + 1) + ": CHANGE " + a + " with " + b);
+                root = changeKey(root, a, b);
             }
         }
+        System.out.println("All actions done!");
+        return root;
     }
 
-    public Node insertBST(Node root, int value) {
+    public Node getRoot() {
+        return root;
+    }
+
+    public Node insertKey(Node root, int value) {
 
         if (root == null) {
             return new Node(value);
         }
 
         if (value < root.value) {
-            root.left = insertBST(root.left, value);
+            root.left = insertKey(root.left, value);
         } else if (value > root.value) {
-            root.right = insertBST(root.right, value);
+            root.right = insertKey(root.right, value);
         } else {
             root.count++;
         }
@@ -160,22 +168,18 @@ public class BST {
 
         if (value1 < root.value) {
             root.left = changeKey(root.left, value1, value2);
-        }
-        else if (value1 > root.value) {
+        } else if(value1 > root.value) {
             root.right = changeKey(root.right, value1, value2);
-        } else if(value1 == root.value) {
+        } else {
 
             if(value1 == value2) {
                 return root;
-            } else if(value1 != value2) {
-                deleteNode(root, value1);
-                deleteEntireNode(root, value1);
-                insertBST(root, value2);
+            } else {
+                root = deleteNode(root, value1);
+                root = insertKey(root, value2);
             }
-        } else {
-            System.out.println("Node not found");
         }
-        
+
         return root;
     }
 
